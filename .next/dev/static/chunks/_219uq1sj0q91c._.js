@@ -1,0 +1,5 @@
+(globalThis["TURBOPACK_CHUNK_LISTS"] || (globalThis["TURBOPACK_CHUNK_LISTS"] = [])).push({
+    script: typeof document === "object" ? document.currentScript : undefined,
+    chunks: ["static/chunks/[root-of-the-server]__0nmiywsybnqw4._.css","static/chunks/node_modules_next_dist_20wefz_f1k6jn._.js","static/chunks/src_components_hero_CakeScene3D_tsx_0ynme57pwqn6x._.js","static/chunks/src_1bup26xkckrnt._.js","static/chunks/node_modules_next_dist_11ofre4zkj9e3._.js","static/chunks/node_modules_framer-motion_dist_es_0qioqytej7iyn._.js","static/chunks/node_modules_motion-dom_dist_es_1hiwyhmsdrylc._.js","static/chunks/node_modules_10hidya8wc41g._.js","static/chunks/node_modules_three_build_three_core_18d0oq6so9l-t.js","static/chunks/node_modules_three_build_three_module_03rsyo66totzs.js","static/chunks/node_modules_three_build_three_module_1_wgwg8fdd16a.js","static/chunks/node_modules_@react-three_fiber_dist_0-shm7y3fbonm._.js","static/chunks/node_modules_05070-mg2gz1s._.js","static/chunks/src_components_hero_CakeScene3D_tsx_0vjdz8li3k1wt._.js"],
+    source: "entry"
+});

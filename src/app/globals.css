@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  /* D Cakes · Brand Palette */
+  --color-ivory: #faf6f0;
+  --color-linen: #f2ebde;
+  --color-espresso: #1c1412;
+  --color-cocoa: #241b18;
+  --color-gold: #c69c6d;
+  --color-terra: #d4a373;
+  --color-cream: #f5efe6;
+  --color-whatsapp: #25d366;
+
+  /* Typography */
+  --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-body: var(--font-figtree), "Figtree", ui-sans-serif, system-ui, sans-serif;
+
+  /* Motion */
+  --animate-pulse-ring: pulse-ring 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  --animate-scroll-dot: scroll-dot 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.45; }
+    75%, 100% { transform: scale(1.85); opacity: 0; }
+  }
+  @keyframes scroll-dot {
+    0% { transform: translate3d(0, 0, 0); opacity: 1; }
+    70% { transform: translate3d(0, 16px, 0); opacity: 0; }
+    100% { transform: translate3d(0, 0, 0); opacity: 0; }
+  }
+}
+
+/* Cake-crafting stage helpers */
+@keyframes dc-flame {
+  0%, 100% { transform: scale3d(1, 1, 1) rotate(-1deg); opacity: 1; }
+  35% { transform: scale3d(0.92, 1.08, 1) rotate(2.5deg); opacity: 0.92; }
+  65% { transform: scale3d(1.05, 0.94, 1) rotate(-2deg); opacity: 1; }
+}
+@keyframes dc-shimmer {
+  0%, 100% { opacity: 0.18; transform: translate3d(0, 0, 0); }
+  50% { opacity: 0.42; transform: translate3d(0, -6px, 0); }
+}
+.flame-flicker {
+  animation: dc-flame 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.cake-shimmer {
+  animation: dc-shimmer 5.5s ease-in-out infinite;
+}
+
+/* Base */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+/* Lenis smooth-scroll recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-cocoa);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Display serif: tight tracking for large sizes */
+.font-display {
+  letter-spacing: -0.012em;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-espresso);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-linen);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-gold) 78%, var(--color-espresso));
+  border-radius: 999px;
+  border: 2px solid var(--color-linen);
+}
+
+/* Film grain overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Embla carousels */
+.embla-viewport {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+.embla-viewport:active {
+  cursor: grabbing;
+}
+
+/* Masked line reveal */
+.reveal-mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
