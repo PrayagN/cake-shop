@@ -47,15 +47,37 @@ export default function Navbar() {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 32);
-      setHidden(y > 600 && y > last + 4);
-      if (y < last - 4) setHidden(false);
-      last = y;
+    let lastY = typeof window !== "undefined" ? Math.max(0, window.scrollY) : 0;
+    let ticking = false;
+
+    const updateScroll = () => {
+      const y = Math.max(0, window.scrollY);
+      setScrolled(y > 24);
+
+      if (y <= 60) {
+        setHidden(false);
+      } else {
+        const diff = y - lastY;
+        if (diff > 8) {
+          // Scrolling downwards -> hide navbar
+          setHidden(true);
+        } else if (diff < -8) {
+          // Scrolling upwards -> show navbar
+          setHidden(false);
+        }
+      }
+
+      lastY = y;
+      ticking = false;
     };
-    onScroll();
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateScroll);
+        ticking = true;
+      }
+    };
+
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -84,9 +106,9 @@ export default function Navbar() {
     <>
       <motion.header
         initial={{ y: -90 }}
-        animate={{ y: hidden && !open ? -110 : 0 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed inset-x-0 top-0 z-50"
+        animate={{ y: hidden && !open ? -120 : 0 }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        className="fixed inset-x-0 top-0 z-50 will-change-transform"
       >
         <div className="mx-auto max-w-7xl px-3 sm:px-6">
           <div

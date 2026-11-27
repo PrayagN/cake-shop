@@ -1,10 +1,10 @@
 import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
+import VideoHero from "@/components/VideoHero";
 import Story from "@/components/Story";
 import Menu from "@/components/Menu";
 import Gallery from "@/components/Gallery";
-import Reviews from "@/components/Reviews";
+import Testimonials from "@/components/Testimonials";
 import Booking from "@/components/Booking";
 import Visit from "@/components/Visit";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -18,14 +18,14 @@ export default function HomePage() {
     <SmoothScroll>
       <Navbar />
       <main className="relative bg-espresso">
-        <Hero />
+        <VideoHero />
         <SectionTransition from={ESPRESSO}>
           <Story />
           <Menu />
         </SectionTransition>
         <SectionTransition from={IVORY}>
           <Gallery />
-          <Reviews />
+          <Testimonials />
         </SectionTransition>
         <SectionTransition from={ESPRESSO}>
           <Booking />
