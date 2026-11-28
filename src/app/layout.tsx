@@ -20,7 +20,10 @@ const sans = Figtree({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dcakes.in"),
-  title: "D Cakes | Cake shop in Kuthuparamba, Thalassery",
+  title: {
+    default: "D Cakes | Cake shop in Kuthuparamba, Thalassery",
+    template: "%s | D Cakes",
+  },
   description:
     "Fresh cream cakes, custom celebration cakes and same-day delivery in Kuthuparamba and Thalassery. Rated 4.9 on Google by 240+ customers. ₹400 to ₹1,600.",
   keywords: [
@@ -31,6 +34,9 @@ export const metadata: Metadata = {
     "birthday cake Kuthuparamba",
     "fresh cream cake",
   ],
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: [
       { url: "/logo.png" },
@@ -42,19 +48,43 @@ export const metadata: Metadata = {
     shortcut: "/logo.png",
   },
   openGraph: {
-    title: "D Cakes, Kuthuparamba",
+    title: "D Cakes | Cake shop in Kuthuparamba, Thalassery",
     description:
-      "Fresh cream cakes and custom celebration cakes. Same-day delivery in Kuthuparamba and Thalassery.",
+      "Fresh cream cakes, custom celebration cakes and same-day delivery in Kuthuparamba and Thalassery. Rated 4.9 on Google by 240+ customers.",
+    url: "https://dcakes.in",
+    siteName: "D Cakes",
     type: "website",
     locale: "en_IN",
     images: [
       {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "D Cakes - Artisanal Cakes in Kuthuparamba & Thalassery",
+      },
+      {
+        url: "/hero-video-poster.jpg",
+        width: 1280,
+        height: 720,
+        type: "image/jpeg",
+        alt: "D Cakes - First frame of cake crafting atelier",
+      },
+      {
         url: "/logo.png",
-        width: 500,
-        height: 500,
+        width: 90,
+        height: 90,
+        type: "image/png",
         alt: "D Cakes Logo",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "D Cakes | Cake shop in Kuthuparamba, Thalassery",
+    description:
+      "Fresh cream cakes, custom celebration cakes and same-day delivery in Kuthuparamba and Thalassery. Rated 4.9 on Google by 240+ customers.",
+    images: ["/og-image.jpg"],
   },
 };
 
