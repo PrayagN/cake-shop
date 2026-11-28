@@ -131,14 +131,12 @@ export default function Hero() {
     <section
       ref={ref}
       id="top"
-      className={`relative bg-espresso text-cream ${
-        reduced ? "" : "h-[250svh] sm:h-[280svh] lg:h-[300svh]"
-      }`}
+      className={`relative bg-espresso text-cream ${reduced ? "" : "h-[250svh] sm:h-[280svh] lg:h-[300svh]"
+        }`}
     >
       <div
-        className={`overflow-hidden ${
-          reduced ? "relative min-h-[100svh]" : "sticky top-0 h-[100svh]"
-        }`}
+        className={`overflow-hidden ${reduced ? "relative min-h-[100svh]" : "sticky top-0 h-[100svh]"
+          }`}
       >
         {/* Layer 1 · moody patisserie backdrop */}
         <motion.div
@@ -197,7 +195,7 @@ export default function Hero() {
           <div className="relative mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col justify-center px-5 pt-24 pb-20 sm:px-8 sm:pb-24 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8 lg:pt-28 lg:pb-16">
             {/* Copy */}
             <div className="lg:col-span-7">
-              <motion.p
+              {/* <motion.p
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.8 }}
@@ -206,7 +204,7 @@ export default function Hero() {
                 Kinavakkal, Kuthuparamba
                 <span className="mx-2 text-gold">/</span>
                 Open daily till 9 pm
-              </motion.p>
+              </motion.p> */}
 
               <h1 className="mt-5 font-display text-[clamp(3.1rem,8.4vw,7rem)] leading-[0.95] sm:mt-6">
                 {HERO_LINES.map((line, i) => (
@@ -331,9 +329,8 @@ export default function Hero() {
         {!reduced && (
           <motion.div
             style={{ opacity: craftOpacity }}
-            className={`absolute inset-0 z-20 flex flex-col px-5 pt-20 pb-5 sm:px-8 sm:pt-24 sm:pb-6 lg:pt-28 ${
-              craftActive ? "pointer-events-auto" : "pointer-events-none"
-            }`}
+            className={`absolute inset-0 z-20 flex flex-col px-5 pt-20 pb-5 sm:px-8 sm:pt-24 sm:pb-6 lg:pt-28 ${craftActive ? "pointer-events-auto" : "pointer-events-none"
+              }`}
             aria-hidden={!craftActive}
           >
             {/* Stage heading */}
@@ -431,11 +428,10 @@ export default function Hero() {
                         className="flex flex-1 flex-col items-center gap-1.5 text-center"
                       >
                         <span
-                          className={`grid h-6 w-6 place-items-center rounded-full border text-[11px] font-semibold transition-colors duration-300 sm:h-7 sm:w-7 ${
-                            done
-                              ? "border-gold bg-gold text-espresso"
-                              : "border-cream/20 text-cream/35"
-                          }`}
+                          className={`grid h-6 w-6 place-items-center rounded-full border text-[11px] font-semibold transition-colors duration-300 sm:h-7 sm:w-7 ${done
+                            ? "border-gold bg-gold text-espresso"
+                            : "border-cream/20 text-cream/35"
+                            }`}
                         >
                           {step > index ? (
                             <Check className="h-3 w-3" />
@@ -444,9 +440,8 @@ export default function Hero() {
                           )}
                         </span>
                         <span
-                          className={`hidden text-[13px] transition-colors duration-300 sm:block ${
-                            done ? "text-cream/75" : "text-cream/30"
-                          }`}
+                          className={`hidden text-[13px] transition-colors duration-300 sm:block ${done ? "text-cream/75" : "text-cream/30"
+                            }`}
                         >
                           {item.short}
                         </span>

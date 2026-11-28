@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Phone } from "lucide-react";
 import { NAV_LINKS, SITE, WA_DEFAULT_LINK } from "@/lib/site";
@@ -104,6 +105,25 @@ export default function Visit() {
         <div className="mx-auto max-w-7xl px-5 pt-20 sm:px-8">
           <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
             <div>
+              <a
+                href="#top"
+                className="group mb-5 inline-flex items-center gap-3 transition-opacity hover:opacity-90"
+                aria-label="D Cakes, back to top"
+              >
+                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full ring-1 ring-gold/40 bg-white p-1 shadow-md transition-transform duration-300 group-hover:scale-105">
+                  <Image
+                    src="/logo.png"
+                    alt="D Cakes Logo"
+                    width={48}
+                    height={48}
+                    unoptimized
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+                <span className="font-display text-[1.75rem] leading-none text-cream transition-colors group-hover:text-gold">
+                  D Cakes<span className="text-gold">.</span>
+                </span>
+              </a>
               <p className="max-w-xs text-[16px] leading-relaxed text-cream/65">
                 Fresh cream cakes and custom celebration cakes in Kuthuparamba.
                 Rated {SITE.rating} on Google by {SITE.reviewCount} customers.

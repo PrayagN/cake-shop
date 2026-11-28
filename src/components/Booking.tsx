@@ -176,8 +176,7 @@ export default function Booking() {
       `Occasion: ${form.occasion}`,
       `Cake: ${form.cake}`,
       `Weight: ${form.weight}`,
-      `Fulfilment: ${
-        form.fulfilment === "delivery" ? "Home Delivery" : "In-Store Pickup"
+      `Fulfilment: ${form.fulfilment === "delivery" ? "Home Delivery" : "In-Store Pickup"
       }`,
       `Date: ${prettyDate()}`,
       form.message.trim() ? `Message on Cake: "${form.message.trim()}"` : "",
@@ -327,7 +326,7 @@ export default function Booking() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="relative rounded-[2rem] border border-espresso/10 bg-[#fffdf9] p-7 shadow-[0_35px_80px_-35px_rgba(36,27,24,0.35)] sm:p-10 lg:col-span-3"
+            className="relative rounded-[2rem] border border-espresso/10 bg-[#fffdf9] p-5 sm:p-8 md:p-10 shadow-[0_35px_80px_-35px_rgba(36,27,24,0.35)] lg:col-span-3"
           >
             <AnimatePresence mode="wait">
               {submitted ? (
@@ -381,20 +380,20 @@ export default function Booking() {
                     <dd className="font-semibold text-cocoa">{prettyDate()}</dd>
                   </dl>
 
-                  <div className="mt-8 flex flex-wrap justify-center gap-3">
+                  <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-3 w-full sm:w-auto">
                     <a
                       href={waUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2.5 rounded-full bg-whatsapp px-7 py-3.5 text-[15px] font-semibold text-white transition-opacity duration-300 hover:opacity-90"
+                      className="inline-flex items-center justify-center gap-2.5 rounded-full bg-whatsapp px-6 py-3.5 text-[14.5px] sm:text-[15px] font-semibold text-white transition-opacity duration-300 hover:opacity-90"
                     >
-                      <WhatsAppIcon className="h-4 w-4" />
-                      Open WhatsApp again
+                      <WhatsAppIcon className="h-4.5 w-4.5 shrink-0" />
+                      <span>Open WhatsApp again</span>
                     </a>
                     <button
                       type="button"
                       onClick={reset}
-                      className="rounded-full border border-espresso/20 px-7 py-3.5 text-[15px] font-semibold text-cocoa transition-colors hover:border-espresso"
+                      className="rounded-full border border-espresso/20 px-6 py-3.5 text-[14.5px] sm:text-[15px] font-semibold text-cocoa transition-colors hover:border-espresso"
                     >
                       Start a new order
                     </button>
@@ -458,11 +457,10 @@ export default function Booking() {
                             type="button"
                             aria-pressed={active}
                             onClick={() => set("occasion", occasion.label)}
-                            className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-[13px] font-semibold transition-all duration-300 ${
-                              active
-                                ? "border-espresso bg-espresso text-cream shadow-[0_10px_25px_-10px_rgba(28,20,18,0.5)]"
-                                : "border-espresso/15 text-cocoa/65 hover:border-gold hover:text-cocoa"
-                            }`}
+                            className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-[13px] font-semibold transition-all duration-300 ${active
+                              ? "border-espresso bg-espresso text-cream shadow-[0_10px_25px_-10px_rgba(28,20,18,0.5)]"
+                              : "border-espresso/15 text-cocoa/65 hover:border-gold hover:text-cocoa"
+                              }`}
                           >
                             <occasion.icon
                               className={`h-3.5 w-3.5 ${active ? "text-gold" : "text-terra"}`}
@@ -511,11 +509,10 @@ export default function Booking() {
                               type="button"
                               aria-pressed={active}
                               onClick={() => set("weight", weight)}
-                              className={`rounded-full border px-3.5 py-2 text-[12px] font-bold transition-all duration-300 ${
-                                active
-                                  ? "border-espresso bg-espresso text-cream"
-                                  : "border-espresso/15 text-cocoa/65 hover:border-gold hover:text-cocoa"
-                              }`}
+                              className={`rounded-full border px-3.5 py-2 text-[12px] font-bold transition-all duration-300 ${active
+                                ? "border-espresso bg-espresso text-cream"
+                                : "border-espresso/15 text-cocoa/65 hover:border-gold hover:text-cocoa"
+                                }`}
                             >
                               {weight}
                             </button>
@@ -543,9 +540,8 @@ export default function Booking() {
                               type="button"
                               aria-pressed={active}
                               onClick={() => set("fulfilment", option.value)}
-                              className={`relative z-10 rounded-full py-2.5 text-[14px] font-medium transition-colors duration-300 ${
-                                active ? "text-cream" : "text-cocoa/60"
-                              }`}
+                              className={`relative z-10 rounded-full py-2.5 text-[14px] font-medium transition-colors duration-300 ${active ? "text-cream" : "text-cocoa/60"
+                                }`}
                             >
                               {active && (
                                 <motion.span
@@ -606,12 +602,14 @@ export default function Booking() {
 
                   <button
                     type="submit"
-                    className="group flex w-full items-center justify-center gap-3 rounded-full bg-espresso py-4.5 text-[16px] font-semibold text-cream transition-colors duration-300 hover:bg-whatsapp"
+                    className="group flex w-full items-center justify-center gap-2.5 rounded-full bg-espresso px-4 py-3.5 text-[14.5px] font-semibold text-cream transition-all duration-300 hover:bg-whatsapp active:scale-[0.99] sm:gap-3 sm:px-6 sm:py-4.5 sm:text-[16px]"
                   >
-                    <WhatsAppIcon className="h-4.5 w-4.5" />
-                    Confirm booking and send on WhatsApp
+                    <WhatsAppIcon className="h-4.5 w-4.5 shrink-0 transition-transform duration-300 group-hover:scale-110 sm:h-5 sm:w-5" />
+                    <span className="text-center leading-snug">
+                      Send order request on WhatsApp
+                    </span>
                   </button>
-                  <p className="text-center text-[12px] leading-relaxed text-cocoa/45">
+                  <p className="text-center text-[12px] leading-relaxed text-black">
                     Nothing is final until we reply on WhatsApp to confirm.
                   </p>
                 </motion.form>

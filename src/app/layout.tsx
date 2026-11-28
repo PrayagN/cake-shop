@@ -19,6 +19,7 @@ const sans = Figtree({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://dcakes.in"),
   title: "D Cakes | Cake shop in Kuthuparamba, Thalassery",
   description:
     "Fresh cream cakes, custom celebration cakes and same-day delivery in Kuthuparamba and Thalassery. Rated 4.9 on Google by 240+ customers. ₹400 to ₹1,600.",
@@ -30,12 +31,30 @@ export const metadata: Metadata = {
     "birthday cake Kuthuparamba",
     "fresh cream cake",
   ],
+  icons: {
+    icon: [
+      { url: "/logo.png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [
+      { url: "/logo.png" },
+    ],
+    shortcut: "/logo.png",
+  },
   openGraph: {
     title: "D Cakes, Kuthuparamba",
     description:
       "Fresh cream cakes and custom celebration cakes. Same-day delivery in Kuthuparamba and Thalassery.",
     type: "website",
     locale: "en_IN",
+    images: [
+      {
+        url: "/logo.png",
+        width: 500,
+        height: 500,
+        alt: "D Cakes Logo",
+      },
+    ],
   },
 };
 

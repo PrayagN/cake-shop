@@ -158,8 +158,7 @@ export default function VideoHero() {
             animate="show"
             className="flex flex-col"
           >
-            {/* Location & Status Pill */}
-            <motion.div
+            {/* <motion.div
               variants={rise}
               className="inline-flex w-fit items-center gap-2.5 rounded-full border border-gold/30 bg-espresso/70 px-4 py-1.5 shadow-lg backdrop-blur-md"
             >
@@ -172,7 +171,7 @@ export default function VideoHero() {
               </span>
               <span className="text-gold/60">/</span>
               <span className="text-xs text-cream/70">{SITE.hoursShort}</span>
-            </motion.div>
+            </motion.div> */}
 
             {/* Main Headline */}
             <h1 className="mt-5 font-display text-[clamp(2.9rem,7.5vw,5.8rem)] leading-[0.96] tracking-tight">
@@ -267,7 +266,7 @@ export default function VideoHero() {
               <span className="hidden sm:inline text-cream/25">•</span>
 
               <span className="inline-flex items-center gap-1.5 text-xs text-cream/75">
-                <Sparkles className="h-3.5 w-3.5 text-gold" />
+
                 Pure Belgian Ganache
               </span>
 

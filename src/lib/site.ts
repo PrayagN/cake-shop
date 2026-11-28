@@ -3,6 +3,7 @@
 export const SITE = {
   name: "D Cakes",
   tagline: "Cake shop, Kuthuparamba",
+  logo: "/logo.png",
   rating: "4.9",
   reviewCount: "240+",
   priceRange: "₹400 to ₹1,600",

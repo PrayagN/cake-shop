@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { Menu as MenuIcon, Phone, X } from "lucide-react";
 import { NAV_LINKS, SITE, WA_DEFAULT_LINK } from "@/lib/site";
@@ -34,9 +35,22 @@ function Wordmark({ onClick }: { onClick?: () => void }) {
       href="#top"
       onClick={onClick}
       aria-label="D Cakes, back to top"
-      className="font-display text-[1.75rem] leading-none text-cream"
+      className="group inline-flex items-center gap-2.5 sm:gap-3 transition-opacity hover:opacity-90"
     >
-      D Cakes<span className="text-gold">.</span>
+      <div className="relative h-9 w-9 sm:h-10 sm:w-10 shrink-0 overflow-hidden rounded-full ring-1 ring-gold/40 bg-white p-0.5 shadow-sm transition-transform duration-300 group-hover:scale-105">
+        <Image
+          src="/logo.png"
+          alt="D Cakes Logo"
+          width={40}
+          height={40}
+          unoptimized
+          priority
+          className="h-full w-full object-contain"
+        />
+      </div>
+      <span className="font-display text-[1.6rem] sm:text-[1.75rem] leading-none text-cream transition-colors group-hover:text-gold">
+        D Cakes<span className="text-gold">.</span>
+      </span>
     </a>
   );
 }
@@ -112,11 +126,10 @@ export default function Navbar() {
       >
         <div className="mx-auto max-w-7xl px-3 sm:px-6">
           <div
-            className={`mt-3 flex items-center justify-between gap-4 rounded-full px-5 py-2.5 transition-colors duration-500 sm:mt-4 ${
-              scrolled
-                ? "bg-espresso/90 shadow-[0_18px_50px_-18px_rgba(28,20,18,0.6)] backdrop-blur-lg"
-                : "bg-transparent"
-            }`}
+            className={`mt-3 flex items-center justify-between gap-4 rounded-full px-5 py-2.5 transition-colors duration-500 sm:mt-4 ${scrolled
+              ? "bg-espresso/90 shadow-[0_18px_50px_-18px_rgba(28,20,18,0.6)] backdrop-blur-lg"
+              : "bg-transparent"
+              }`}
           >
             <Wordmark />
 
@@ -176,53 +189,61 @@ export default function Navbar() {
             aria-modal="true"
             aria-label="Menu"
           >
-            <div className="px-6 pt-7">
-              <Wordmark onClick={() => setOpen(false)} />
-            </div>
-
-            <motion.nav
-              variants={list}
-              initial="hidden"
-              animate="show"
-              className="flex flex-1 flex-col justify-center gap-2 px-6"
-              aria-label="Mobile"
-            >
-              {NAV_LINKS.map((link) => (
-                <span key={link.href} className="overflow-hidden">
-                  <motion.a
-                    variants={item}
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    className="block font-display text-[clamp(2.6rem,11vw,3.6rem)] leading-[1.1] text-cream transition-colors active:text-gold"
-                  >
-                    {link.label}
-                  </motion.a>
-                </span>
-              ))}
-            </motion.nav>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
-              className="space-y-5 px-6 pb-10"
-            >
-              <a
-                href={WA_DEFAULT_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2.5 rounded-full bg-cream py-4 text-[15px] font-semibold text-espresso"
-              >
-                <WhatsAppIcon className="h-4.5 w-4.5" />
-                Order on WhatsApp
-              </a>
-              <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-cream/60">
-                <span>{SITE.hoursShort}</span>
-                <a href={SITE.phoneHref} className="inline-flex items-center gap-2 text-cream">
-                  <Phone className="h-4 w-4 text-gold" /> {SITE.phoneDisplay}
-                </a>
+              <div className="flex items-center justify-between px-6 pt-5 sm:pt-6">
+                <Wordmark onClick={() => setOpen(false)} />
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close menu"
+                  className="grid h-11 w-11 place-items-center rounded-full bg-cream/10 text-cream backdrop-blur-md transition-colors hover:bg-cream hover:text-espresso"
+                >
+                  <X className="h-5 w-5" />
+                </button>
               </div>
-            </motion.div>
+
+              <motion.nav
+                variants={list}
+                initial="hidden"
+                animate="show"
+                className="flex flex-1 flex-col justify-center gap-2 px-6"
+                aria-label="Mobile"
+              >
+                {NAV_LINKS.map((link) => (
+                  <span key={link.href} className="overflow-hidden">
+                    <motion.a
+                      variants={item}
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      className="block font-display text-[clamp(2.6rem,11vw,3.6rem)] leading-[1.1] text-cream transition-colors active:text-gold"
+                    >
+                      {link.label}
+                    </motion.a>
+                  </span>
+                ))}
+              </motion.nav>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6, duration: 0.6 }}
+                className="space-y-5 px-6 pb-10"
+              >
+                <a
+                  href={WA_DEFAULT_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-full items-center justify-center gap-2.5 rounded-full bg-cream py-4 text-[15px] font-semibold text-espresso"
+                >
+                  <WhatsAppIcon className="h-4.5 w-4.5" />
+                  Order on WhatsApp
+                </a>
+                <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-cream/60">
+                  <span>{SITE.hoursShort}</span>
+                  <a href={SITE.phoneHref} className="inline-flex items-center gap-2 text-cream">
+                    <Phone className="h-4 w-4 text-gold" /> {SITE.phoneDisplay}
+                  </a>
+                </div>
+              </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
